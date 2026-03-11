@@ -3,6 +3,7 @@ package com.example.BacSi2.repository;
 import com.example.BacSi2.model.BacSi;
 import com.example.BacSi2.model.BenhVien;
 import com.example.BacSi2.ulti.HibernateConfig;
+import jakarta.persistence.Query;
 import org.hibernate.Session;
 
 import java.util.List;
@@ -47,5 +48,9 @@ public class BenhVienRepository {
             session.getTransaction().rollback();
             e.printStackTrace();
         }
+    }
+    public List<BenhVien> TESTOUT(){
+        Query query = session.createQuery("select bv from BenhVien bv");
+        return query.getResultList();
     }
 }
